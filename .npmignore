@@ -13,6 +13,7 @@ package-lock.json
 yarn.lock
 
 # dev
+/publish-npm.sh
 .git
 .github/
 .gitignore
