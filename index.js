@@ -1,5 +1,3 @@
-#!/usr/bin/env node
-
 export class TOMLWriter {
   constructor() {
     this.indent = '  '
@@ -90,54 +88,4 @@ export class TOMLWriter {
   isObject(value) {
     return value !== null && typeof value === 'object' && !Array.isArray(value)
   }
-}
-
-async function readStdin() {
-  const chunks = []
-  for await (const chunk of process.stdin) {
-    chunks.push(chunk)
-  }
-  return Buffer.concat(chunks).toString('utf8')
-}
-
-function showHelp() {
-  console.log(`json-pretty-toml - Convert JSON to flat TOML
-
-Usage:
-  json-pretty-toml < input.json > output.toml
-
-Options:
-  -h, --help    Show this help message
-
-Sample:
-  echo '{"server":{"port":8080}}' | json-pretty-toml
-
-Output:
-  [server]
-  port = 8080
-`)
-}
-
-async function main() {
-  if (process.argv.includes('-h') || process.argv.includes('--help')) {
-    showHelp()
-    process.exit(0)
-  }
-
-  const input = await readStdin()
-
-  let json
-  try {
-    json = JSON.parse(input)
-  } catch {
-    console.error('Error: Invalid JSON input')
-    process.exit(1)
-  }
-
-  const writer = new TOMLWriter()
-  console.log(writer.convert(json))
-}
-
-if (process.argv[1] === import.meta.filename) {
-  main()
 }
